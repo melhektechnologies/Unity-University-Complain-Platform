@@ -16,7 +16,7 @@ const STEPS = [
     id: '02',
     title: 'Student Affairs reviews it',
     description:
-      'The Student Affairs officer receives your case and moves it through review to a solution.',
+      'The Student Dean receives your case and reviews it. You can follow status changes and messages here.',
     icon: ClipboardList,
   },
   {
@@ -43,12 +43,14 @@ export default function PortalLandingPage() {
 
           <div className="space-y-5">
             <h1 className="max-w-2xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-[#17233f] sm:text-6xl lg:text-[4.5rem]">
-              Report a campus issue.{' '}
-              <span className="font-serif font-normal italic text-primary">Get it handled.</span>
+              A clear way to raise a concern.
+              <span className="mt-2 block font-serif font-normal italic text-primary">
+                Your voice belongs here.
+              </span>
             </h1>
             <p className="max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              A simple way for Unity University students to submit campus complaints to Student
-              Affairs and follow the status until it is solved.
+              Submit an education-related concern to Unity University Student Affairs, then use your
+              private tracking details to follow its status and any messages from the office.
             </p>
           </div>
 
@@ -82,7 +84,8 @@ export default function PortalLandingPage() {
             <span className="inline-flex size-8 items-center justify-center rounded-full bg-white text-primary shadow-sm">
               <Phone className="size-4" aria-hidden="true" />
             </span>
-            Name, student ID, and phone are required so Student Affairs can contact you.
+            Your details are visible to the Student Dean, the portal’s only case receiver. A
+            response or resolution is not guaranteed.
           </div>
         </div>
 
@@ -159,7 +162,7 @@ export default function PortalLandingPage() {
             Three simple steps.
           </h2>
           <p className="mt-4 text-sm leading-6 text-white/65">
-            Submit once. Student Affairs manages the rest.
+            Your case is received by the Student Dean. Check tracking for updates.
           </p>
         </div>
 
@@ -183,7 +186,7 @@ export default function PortalLandingPage() {
             Already submitted?
           </p>
           <h2 className="mt-2 font-serif text-2xl leading-tight tracking-tight text-[#17233f] sm:text-3xl">
-            Check whether your case is still open.
+            See the latest status on your case.
           </h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             Statuses are simple: Submitted, On Review, Solved, or Closed.

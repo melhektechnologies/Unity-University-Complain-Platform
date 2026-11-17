@@ -96,8 +96,13 @@ export default function SubmitComplaintPage() {
       return;
     }
     const allowedTypes = new Set([
-      'image/jpeg', 'image/png', 'image/webp',
-      'audio/ogg', 'audio/webm', 'audio/mp4', 'audio/mpeg',
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'audio/ogg',
+      'audio/webm',
+      'audio/mp4',
+      'audio/mpeg',
     ]);
     if (combined.some((file) => !allowedTypes.has(file.type))) {
       setServerError('Use JPEG, PNG, or WebP photos, or an approved audio file.');
@@ -126,7 +131,9 @@ export default function SubmitComplaintPage() {
         audio.src = url;
       });
       if (!validDuration) {
-        setServerError('Voice recordings must be 90 seconds or shorter and playable by your browser.');
+        setServerError(
+          'Voice recordings must be 90 seconds or shorter and playable by your browser.'
+        );
         return;
       }
     }
@@ -143,22 +150,27 @@ export default function SubmitComplaintPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-7">
-      <div className="space-y-2">
+    <div className="mx-auto max-w-3xl space-y-7 sm:space-y-8">
+      <div className="max-w-2xl space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary/70">
           Student Affairs · New complaint
         </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#302E83] sm:text-3xl">
-          Submit a campus complaint
+        <h1 className="text-3xl font-semibold tracking-tight text-[#17233f] sm:text-4xl">
+          Tell us what happened.
         </h1>
-        <p className="text-sm leading-6 text-slate-600">
-          Tell Student Affairs what happened. After you submit, you will receive a tracking number
-          and passcode so you can check your status anytime.
+        <p className="text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+          Share an education-related concern with the Student Dean. After submitting, save your
+          tracking number and passcode to check for status changes and messages.
         </p>
       </div>
 
       <div className="flex items-start gap-3 rounded-xl border border-[#302E83]/15 bg-[#302E83]/[0.04] p-4 text-sm leading-6 text-slate-700">
-        <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-[#302E83]" aria-hidden="true">i</span>
+        <span
+          className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-[#302E83]"
+          aria-hidden="true"
+        >
+          i
+        </span>
         <p>
           Your submission is received by the Student Affairs officer (the Student Dean). Your name,
           student ID, phone number, issue description, and attachments are shared with that officer
@@ -183,14 +195,14 @@ export default function SubmitComplaintPage() {
         </a>
       </div>
 
-      <Card className="border-primary/10 bg-white shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-base">Complaint form</CardTitle>
-          <CardDescription>
-            Choose a category, describe the issue clearly, and include your contact details.
+      <Card className="overflow-hidden rounded-3xl border-slate-200/80 bg-white shadow-[0_20px_60px_-42px_rgba(23,35,63,0.45)]">
+        <CardHeader className="border-b border-slate-100 bg-[#faf9f6] px-5 py-5 sm:px-7">
+          <CardTitle className="text-lg text-[#17233f]">Your complaint details</CardTitle>
+          <CardDescription className="max-w-xl leading-6">
+            Fields marked required help Student Affairs review your concern. Email is optional.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-5 py-6 sm:px-7 sm:py-7">
           <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit)} noValidate>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
@@ -257,8 +269,7 @@ export default function SubmitComplaintPage() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="email">
-                  Email{' '}
-                  <span className="text-xs font-normal text-slate-400">(optional)</span>
+                  Email <span className="text-xs font-normal text-slate-400">(optional)</span>
                 </Label>
                 <Input
                   id="email"
@@ -309,7 +320,10 @@ export default function SubmitComplaintPage() {
 
             <div className="space-y-1.5">
               <Label htmlFor="description">
-                Describe the issue in detail <span className="text-xs font-normal text-slate-400">(optional if you attach evidence)</span>
+                Describe the issue in detail{' '}
+                <span className="text-xs font-normal text-slate-400">
+                  (optional if you attach evidence)
+                </span>
               </Label>
               <Textarea
                 id="description"
@@ -331,9 +345,13 @@ export default function SubmitComplaintPage() {
             </div>
 
             <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <Label htmlFor="evidence">Photo or voice evidence <span className="text-xs font-normal text-slate-400">(optional)</span></Label>
+              <Label htmlFor="evidence">
+                Photo or voice evidence{' '}
+                <span className="text-xs font-normal text-slate-400">(optional)</span>
+              </Label>
               <p className="text-xs leading-5 text-slate-500">
-                Add up to 3 photos or one voice recording. Each file can be up to 5 MB; voice recordings must be 90 seconds or shorter.
+                Add up to 3 photos or one voice recording. Each file can be up to 5 MB; voice
+                recordings must be 90 seconds or shorter.
               </p>
               <Input
                 id="evidence"
@@ -349,9 +367,20 @@ export default function SubmitComplaintPage() {
               {evidence.length > 0 && (
                 <ul className="space-y-1.5" aria-label="Selected evidence">
                   {evidence.map((file, index) => (
-                    <li key={`${file.name}-${file.size}-${index}`} className="flex items-center justify-between gap-3 text-xs text-slate-600">
-                      <span className="truncate">{file.name} · {(file.size / (1024 * 1024)).toFixed(1)} MB</span>
-                      <button type="button" onClick={() => removeEvidence(index)} className="shrink-0 text-primary underline">Remove</button>
+                    <li
+                      key={`${file.name}-${file.size}-${index}`}
+                      className="flex items-center justify-between gap-3 text-xs text-slate-600"
+                    >
+                      <span className="truncate">
+                        {file.name} · {(file.size / (1024 * 1024)).toFixed(1)} MB
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => removeEvidence(index)}
+                        className="shrink-0 text-primary underline"
+                      >
+                        Remove
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -359,7 +388,10 @@ export default function SubmitComplaintPage() {
             </div>
 
             {serverError && (
-              <div className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+              >
                 <AlertCircle className="mt-0.5 size-4 shrink-0" />
                 {serverError}
               </div>

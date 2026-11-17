@@ -86,21 +86,21 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
   }
 
   return (
-    <Card className="border-slate-300">
+    <Card className="border-primary/20 shadow-sm">
       <CardHeader className="pb-3">
-        <CardTitle className="text-sm text-slate-700">Manage complaint</CardTitle>
+        <CardTitle className="text-base">Case actions</CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
         <section className="space-y-3">
-          <div className="space-y-0.5 text-xs text-slate-500">
+          <div className="space-y-1 text-sm text-muted-foreground">
             <p>
-              Current:{' '}
-              <span className="font-medium text-slate-700">{getStatusLabel(currentStatus)}</span>
+              Current status:{' '}
+              <span className="font-semibold text-foreground">{getStatusLabel(currentStatus)}</span>
             </p>
             {isLeanStatus(currentStatus) ? (
-              <p className="text-slate-400">{STATUS_HINT[currentStatus]}</p>
+              <p className="text-muted-foreground">{STATUS_HINT[currentStatus]}</p>
             ) : (
-              <p className="text-slate-400">
+              <p className="text-muted-foreground">
                 This case uses an older workflow state. Its saved value stays unchanged until you
                 choose a supported next step.
               </p>
@@ -108,42 +108,46 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
           </div>
 
           {available.length === 0 ? (
-            <p className="text-xs italic text-slate-400">
+            <p className="text-xs italic text-muted-foreground">
               {currentStatus === 'CLOSED'
                 ? 'This complaint is closed.'
                 : 'This older workflow value has no supported transition in the current database rules.'}
             </p>
           ) : (
             <>
-              <div className="space-y-1.5">
-                <Label className="text-xs">Move to</Label>
+              <fieldset className="space-y-2">
+                <legend className="text-sm font-medium text-foreground">Choose next status</legend>
                 <div className="flex flex-wrap gap-2">
                   {available.map((status) => (
                     <button
                       key={status}
                       type="button"
+                      aria-pressed={selectedStatus === status}
                       onClick={() => setSelectedStatus(status === selectedStatus ? '' : status)}
-                      className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         selectedStatus === status
-                          ? 'border-[#302E83] bg-[#302E83] text-white'
-                          : 'border-slate-300 bg-white text-slate-600 hover:border-[#302E83]'
+                          ? 'border-primary bg-primary text-primary-foreground'
+                          : 'border-border bg-background text-foreground hover:border-primary/50'
                       }`}
                     >
                       {STATUS_LABEL[status]}
                     </button>
                   ))}
                 </div>
-              </div>
+              </fieldset>
 
               {selectedStatus && (
                 <Button
                   type="button"
                   onClick={handleStatusUpdate}
                   disabled={statusLoading}
-                  className="h-8 w-full bg-[#302E83] text-xs text-white hover:bg-[#252367]"
+                  className="min-h-11 w-full"
                 >
                   {statusLoading ? (
-                    <><Loader2 className="mr-1.5 size-3.5 animate-spin" />Updating…</>
+                    <>
+                      <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                      Updating…
+                    </>
                   ) : (
                     `Move to ${STATUS_LABEL[selectedStatus]}`
                   )}
@@ -156,18 +160,29 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
         </section>
 
         {currentStatus !== 'CLOSED' && (
-          <section className="space-y-2 border-t border-slate-100 pt-4">
-            <Label htmlFor="publicMessage" className="text-xs">
-              Message to student <span className="font-normal text-slate-400">(optional)</span>
-            </Label>
+          <section className="space-y-3 border-t border-border pt-5">
+            <div>
+              <Label htmlFor="publicMessage" className="text-sm font-medium text-foreground">
+                Message to student{' '}
+                <span className="font-normal text-muted-foreground">(optional)</span>
+              </Label>
+              <p
+                id="public-message-description"
+                className="mt-1 text-xs leading-relaxed text-muted-foreground"
+              >
+                This is visible to the student on their tracking page. Avoid including private
+                internal notes.
+              </p>
+            </div>
             <Textarea
               id="publicMessage"
-              placeholder="This message will appear in the student’s tracking page."
-              rows={3}
+              aria-describedby="public-message-description"
+              placeholder="Write a clear, helpful update for the student."
+              rows={4}
               maxLength={2000}
               value={publicMessage}
               onChange={(event) => setPublicMessage(event.target.value)}
-              className="resize-none border-[#008080]/40 text-xs"
+              className="resize-y text-sm"
             />
             {messageError && <InlineMessage error>{messageError}</InlineMessage>}
             {messageSaved && <InlineMessage>Message sent to the student.</InlineMessage>}
@@ -176,11 +191,16 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
               variant="outline"
               onClick={handlePublicMessage}
               disabled={messageLoading || publicMessage.trim().length < 10}
-              className="h-8 w-full text-xs"
+              className="min-h-11 w-full"
             >
               {messageLoading ? (
-                <><Loader2 className="mr-1.5 size-3.5 animate-spin" />Sending…</>
-              ) : 'Send student message'}
+                <>
+                  <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                  Sending…
+                </>
+              ) : (
+                'Send student message'
+              )}
             </Button>
           </section>
         )}
@@ -198,13 +218,19 @@ function InlineMessage({
 }) {
   return (
     <div
-      className={`flex items-center gap-2 rounded border p-2 text-xs ${
+      role={error ? 'alert' : 'status'}
+      aria-live={error ? 'assertive' : 'polite'}
+      className={`flex items-center gap-2 rounded border p-3 text-sm ${
         error
           ? 'border-red-200 bg-red-50 text-red-700'
           : 'border-emerald-200 bg-emerald-50 text-emerald-700'
       }`}
     >
-      {error ? <AlertCircle className="size-3.5 shrink-0" /> : <CheckCircle className="size-3.5 shrink-0" />}
+      {error ? (
+        <AlertCircle className="size-3.5 shrink-0" />
+      ) : (
+        <CheckCircle className="size-3.5 shrink-0" />
+      )}
       {children}
     </div>
   );

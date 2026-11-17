@@ -4,14 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import {
-  Search,
-  AlertCircle,
-  Loader2,
-  Clock,
-  CheckCircle2,
-  Circle,
-} from 'lucide-react';
+import { Search, AlertCircle, Loader2, Clock, CheckCircle2, Circle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -32,7 +25,10 @@ const TrackSchema = z.object({
     .string()
     .trim()
     .min(1, 'Please enter your tracking number')
-    .regex(/^UU-\d{4}-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/i, 'Invalid format — should look like UU-2026-X8M2KP'),
+    .regex(
+      /^UU-\d{4}-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/i,
+      'Invalid format — should look like UU-2026-X8M2KP'
+    ),
   passcode: z.string().trim().min(16, 'Please enter your passcode'),
 });
 
@@ -109,88 +105,91 @@ export default function TrackComplaintPage() {
   const currentTimelineIdx = currentStatus ? timelineIndex(currentStatus) : -1;
 
   return (
-    <div className="mx-auto max-w-lg space-y-7 sm:space-y-8">
-      <div className="space-y-2">
+    <div className="mx-auto max-w-2xl space-y-7 sm:space-y-8">
+      <div className="max-w-xl space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary/70">
-          Student Affairs · Case lookup
+          Student Affairs · Private case lookup
         </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#302E83] sm:text-3xl">
-          Track your complaint
+        <h1 className="text-3xl font-semibold tracking-tight text-[#17233f] sm:text-4xl">
+          Check your case status.
         </h1>
-        <p className="text-sm leading-6 text-slate-600">
-          Enter the tracking number and passcode from your confirmation page to see the latest
-          status.
+        <p className="text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+          Use both details from your confirmation page. Your case information is shown only after
+          the tracking number and passcode are verified.
         </p>
       </div>
 
-      <Card className="border-primary/10 bg-white shadow-sm">
-        <CardContent className="pt-5">
+      <Card className="overflow-hidden rounded-3xl border-slate-200/80 bg-white shadow-[0_20px_60px_-42px_rgba(23,35,63,0.45)]">
+        <CardContent className="px-5 py-6 sm:px-7 sm:py-7">
           <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-          <div className="space-y-1.5">
-            <Label htmlFor="trackingNumber">Tracking number</Label>
-            <Input
-              id="trackingNumber"
-              placeholder="UU-2026-XXXXXX"
-              autoComplete="off"
-              className={cn('font-mono uppercase', errors.trackingNumber && 'border-red-400')}
-              aria-invalid={!!errors.trackingNumber}
-              {...form.register('trackingNumber', {
-                onChange: (e) => {
-                  e.target.value = e.target.value.toUpperCase();
-                },
-              })}
-            />
-            {errors.trackingNumber && (
-              <p className="flex items-center gap-1 text-xs text-red-600">
-                <AlertCircle className="size-3" />
-                {errors.trackingNumber.message}
-              </p>
-            )}
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="passcode">Passcode</Label>
-            <Input
-              id="passcode"
-              type="password"
-              autoComplete="off"
-              placeholder="Enter your passcode"
-              className={errors.passcode ? 'border-red-400' : ''}
-              aria-invalid={!!errors.passcode}
-              {...form.register('passcode')}
-            />
-            {errors.passcode && (
-              <p className="flex items-center gap-1 text-xs text-red-600">
-                <AlertCircle className="size-3" />
-                {errors.passcode.message}
-              </p>
-            )}
-          </div>
-
-          {serverError && (
-            <div className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-              <AlertCircle className="mt-0.5 size-4 shrink-0" />
-              {serverError}
+            <div className="space-y-1.5">
+              <Label htmlFor="trackingNumber">Tracking number</Label>
+              <Input
+                id="trackingNumber"
+                placeholder="UU-2026-XXXXXX"
+                autoComplete="off"
+                className={cn('font-mono uppercase', errors.trackingNumber && 'border-red-400')}
+                aria-invalid={!!errors.trackingNumber}
+                {...form.register('trackingNumber', {
+                  onChange: (e) => {
+                    e.target.value = e.target.value.toUpperCase();
+                  },
+                })}
+              />
+              {errors.trackingNumber && (
+                <p className="flex items-center gap-1 text-xs text-red-600">
+                  <AlertCircle className="size-3" />
+                  {errors.trackingNumber.message}
+                </p>
+              )}
             </div>
-          )}
 
-          <Button
-            type="submit"
-            disabled={isLoading}
-            className="w-full bg-[#302E83] text-white hover:bg-[#252367]"
-          >
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 size-4 animate-spin" />
-                Looking up…
-              </>
-            ) : (
-              <>
-                <Search className="mr-2 size-4" />
-                Look up complaint
-              </>
+            <div className="space-y-1.5">
+              <Label htmlFor="passcode">Passcode</Label>
+              <Input
+                id="passcode"
+                type="password"
+                autoComplete="off"
+                placeholder="Enter your passcode"
+                className={errors.passcode ? 'border-red-400' : ''}
+                aria-invalid={!!errors.passcode}
+                {...form.register('passcode')}
+              />
+              {errors.passcode && (
+                <p className="flex items-center gap-1 text-xs text-red-600">
+                  <AlertCircle className="size-3" />
+                  {errors.passcode.message}
+                </p>
+              )}
+            </div>
+
+            {serverError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+              >
+                <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                {serverError}
+              </div>
             )}
-          </Button>
+
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="min-h-12 w-full bg-primary text-primary-foreground hover:bg-university-indigo-deep"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 size-4 animate-spin" />
+                  Looking up…
+                </>
+              ) : (
+                <>
+                  <Search className="mr-2 size-4" />
+                  Look up complaint
+                </>
+              )}
+            </Button>
           </form>
         </CardContent>
       </Card>
@@ -204,7 +203,14 @@ export default function TrackComplaintPage() {
               Double-check your tracking number and passcode. If you still cannot find your case,
               contact Student Affairs through the university’s official contact page.
             </p>
-            <a href="https://uu.edu.et/FOE/index.php/contact-us/" target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-10 items-center text-xs font-semibold text-amber-900 underline underline-offset-4">University contact details</a>
+            <a
+              href="https://uu.edu.et/FOE/index.php/contact-us/"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-flex min-h-10 items-center text-xs font-semibold text-amber-900 underline underline-offset-4"
+            >
+              University contact details
+            </a>
           </div>
         </div>
       )}
@@ -219,9 +225,7 @@ export default function TrackComplaintPage() {
                   <p className="text-xs text-slate-500">{result.category}</p>
                 </div>
                 <Badge
-                  variant={
-                    STATUS_BADGE[currentStatus] as Parameters<typeof Badge>[0]['variant']
-                  }
+                  variant={STATUS_BADGE[currentStatus] as Parameters<typeof Badge>[0]['variant']}
                 >
                   {STATUS_LABEL[currentStatus]}
                 </Badge>
@@ -284,10 +288,7 @@ export default function TrackComplaintPage() {
                       >
                         {STATUS_LABEL[status]}
                         {isCurrent && (
-                          <span className="ml-2 text-xs font-normal text-slate-400">
-                            ←{' '}
-                            Current
-                          </span>
+                          <span className="ml-2 text-xs font-normal text-slate-400">← Current</span>
                         )}
                       </p>
                     </div>

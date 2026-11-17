@@ -28,18 +28,18 @@ export function PortalHeader() {
             <span className="block truncate text-sm font-semibold tracking-wide sm:text-base">
               Unity University
             </span>
-            <span className="mt-0.5 block text-xs text-white/70">Student support portal</span>
+            <span className="mt-0.5 block text-xs text-white/70">Student portal</span>
           </span>
         </Link>
 
         <nav aria-label="Student support" className="flex shrink-0 items-center gap-1 sm:gap-3">
           <Link
             href="/track"
+            aria-label="Track a case"
             className="inline-flex min-h-10 items-center gap-2 rounded-md px-2 text-xs font-medium text-white/85 transition hover:bg-white/10 hover:text-white sm:px-3 sm:text-sm"
           >
             <Search className="size-4" aria-hidden="true" />
             <span className="hidden sm:inline">Track a case</span>
-            <span className="sm:hidden">Track</span>
           </Link>
           <Link
             href="/submit"
