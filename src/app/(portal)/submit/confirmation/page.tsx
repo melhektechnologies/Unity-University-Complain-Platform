@@ -62,14 +62,25 @@ export default function ConfirmationPage() {
   const bothText = `Tracking number: ${creds.trackingNumber}\nPasscode: ${creds.passcode}`;
 
   return (
-    <div className="mx-auto max-w-lg space-y-6">
-      <div className="flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4">
+    <div className="mx-auto max-w-2xl space-y-6 sm:space-y-7">
+      <header className="space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary/70">
+          Student Affairs · Submission received
+        </p>
+        <h1 className="text-3xl font-semibold tracking-tight text-[#17233f] sm:text-4xl">
+          Keep your tracking details safe.
+        </h1>
+      </header>
+
+      <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
         <CheckCircle className="mt-0.5 size-5 shrink-0 text-emerald-600" />
         <div>
-          <p className="text-sm font-semibold text-emerald-800">Complaint submitted successfully</p>
-          <p className="mt-0.5 text-xs text-emerald-700">
-            Student Affairs has received your case. Save your tracking details below to check
-            status later.
+          <p className="text-base font-semibold text-emerald-900">
+            Your complaint has been submitted
+          </p>
+          <p className="mt-1 text-sm leading-6 text-emerald-800">
+            The Student Dean has received your case. Save both details below; they are required to
+            check your status and messages later.
           </p>
         </div>
       </div>
@@ -79,8 +90,8 @@ export default function ConfirmationPage() {
         <div>
           <p className="text-sm font-semibold text-amber-800">Save these now</p>
           <p className="mt-0.5 text-xs text-amber-700">
-            You need both the tracking number and passcode to track your complaint. Write them
-            down, copy them, or print this page.
+            These details are shown only once and cannot be recovered here. Copy, print, or write
+            them down and keep the passcode private.
           </p>
         </div>
       </div>

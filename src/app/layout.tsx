@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: '%s | Unity University Student Support',
   },
   description:
-    'A thoughtful, confidential way to raise a concern with Student Affairs—and stay informed as it moves forward.',
+    'Submit an education-related concern to Unity University Student Affairs and privately track its status using your tracking number and passcode.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
