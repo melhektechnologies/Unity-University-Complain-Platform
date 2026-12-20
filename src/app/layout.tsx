@@ -3,11 +3,11 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Student Support | Unity University Student Support',
-    template: '%s | Unity University Student Support',
+    default: 'Unity Student Support',
+    template: '%s | Unity Student Support',
   },
   description:
-    'A thoughtful, confidential way to raise a concern with Student Affairs—and stay informed as it moves forward.',
+    'A secure, confidential channel to raise concerns with Unity University Student Affairs and follow case progress.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

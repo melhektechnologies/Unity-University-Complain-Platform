@@ -86,12 +86,12 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
   }
 
   return (
-    <Card className="border-slate-300">
-      <CardHeader className="pb-3">
-        <CardTitle className="text-sm text-slate-700">Manage complaint</CardTitle>
+    <Card className="border-border bg-card">
+      <CardHeader className="border-b border-border pb-4">
+        <CardTitle className="text-base text-foreground">Case actions</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-5">
-        <section className="space-y-3">
+      <CardContent className="flex flex-col gap-5 pt-4">
+        <section className="flex flex-col gap-3">
           <div className="space-y-0.5 text-xs text-slate-500">
             <p>
               Current:{' '}
@@ -156,7 +156,7 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
         </section>
 
         {currentStatus !== 'CLOSED' && (
-          <section className="space-y-2 border-t border-slate-100 pt-4">
+          <section className="flex flex-col gap-3 border-t border-border pt-4">
             <Label htmlFor="publicMessage" className="text-xs">
               Message to student <span className="font-normal text-slate-400">(optional)</span>
             </Label>
