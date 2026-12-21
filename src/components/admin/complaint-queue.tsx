@@ -39,6 +39,30 @@ function StudentAvatar({ name }: { name: string | null }) {
   );
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function AgeChip({ status, createdAt }: { status: string; createdAt: string }) {
+  const publicStatus = toPublicStatus(status);
+  if (publicStatus !== 'NEW' && publicStatus !== 'UNDER_REVIEW') return null;
+  const days = Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / DAY_MS));
+  const tone =
+    days >= 7
+      ? 'bg-red-50 text-red-700 ring-red-200'
+      : days >= 3
+        ? 'bg-amber-50 text-amber-800 ring-amber-200'
+        : 'bg-cms-subtle text-cms-muted ring-cms-line';
+  return (
+    <span
+      className={cn(
+        'inline-flex h-5 w-fit items-center whitespace-nowrap rounded px-1.5 text-[11px] font-medium tabular-nums ring-1 ring-inset',
+        tone
+      )}
+    >
+      {days === 0 ? 'Waiting since today' : `Waiting ${days}d`}
+    </span>
+  );
+}
+
 function NewMarker() {
   return (
     <>
@@ -62,7 +86,7 @@ export function ComplaintQueue({ items }: { items: QueueItem[] }) {
           <col className="w-10" />
         </colgroup>
         <thead>
-          <tr className="border-b border-cms-line text-xs font-medium text-cms-muted">
+          <tr className="border-b border-cms-line bg-cms-canvas/70 text-[11px] font-semibold uppercase tracking-[0.08em] text-cms-muted">
             <th scope="col" className="py-2.5 pl-5 pr-3 font-medium">Student</th>
             <th scope="col" className="px-3 py-2.5 font-medium">Subject</th>
             <th scope="col" className="px-3 py-2.5 font-medium">Reference</th>
@@ -79,7 +103,8 @@ export function ComplaintQueue({ items }: { items: QueueItem[] }) {
                 key={item.id}
                 className="group relative border-b border-cms-line transition-colors last:border-0 hover:bg-cms-canvas has-[a:focus-visible]:bg-cms-canvas"
               >
-                <td className="py-3.5 pl-5 pr-3 align-middle">
+                <td className="relative py-3.5 pl-5 pr-3 align-middle">
+                  {isNew && <span className="absolute inset-y-0 left-0 w-[3px] bg-[#4F4BC9]" aria-hidden="true" />}
                   <div className="flex min-w-0 items-center gap-3">
                     <StudentAvatar name={item.studentName} />
                     <div className="min-w-0">
@@ -110,7 +135,10 @@ export function ComplaintQueue({ items }: { items: QueueItem[] }) {
                   <span className="block truncate font-mono text-xs text-cms-ink/80">{item.trackingNumber}</span>
                 </td>
                 <td className="px-3 py-3.5 align-middle">
-                  <StatusBadge status={item.status} />
+                  <div className="flex flex-col gap-1.5">
+                    <StatusBadge status={item.status} />
+                    <AgeChip status={item.status} createdAt={item.createdAt} />
+                  </div>
                 </td>
                 <td className="px-3 py-3.5 align-middle">
                   <time dateTime={item.createdAt} className="flex flex-col">
@@ -167,6 +195,7 @@ export function ComplaintQueue({ items }: { items: QueueItem[] }) {
                   <span aria-hidden="true">·</span>
                   <time dateTime={item.createdAt}>{formatRelativeTime(item.createdAt)}</time>
                 </p>
+                <AgeChip status={item.status} createdAt={item.createdAt} />
               </Link>
             </li>
           );

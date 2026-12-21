@@ -52,11 +52,11 @@ function fileKind(mimeType: string, fileName: string): string {
   return mimeType.split('/').pop()?.toUpperCase() ?? 'FILE';
 }
 
-function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
+function MetaItem({ label, inverse, children }: { label: string; inverse?: boolean; children: React.ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <dt className="text-xs text-cms-muted">{label}</dt>
-      <dd className="min-w-0 text-sm text-cms-ink">{children}</dd>
+      <dt className={inverse ? 'text-xs text-cms-surface/55' : 'text-xs text-cms-muted'}>{label}</dt>
+      <dd className={inverse ? 'min-w-0 text-sm text-cms-surface' : 'min-w-0 text-sm text-cms-ink'}>{children}</dd>
     </div>
   );
 }
@@ -74,32 +74,34 @@ export function CaseWorkspace({ complaint, identity, attachments, updates, histo
         <ChevronLeft className="size-4" aria-hidden="true" /> Back to inbox
       </Link>
 
-      <header className="flex flex-col gap-5 rounded-xl border border-cms-line bg-cms-surface p-5 shadow-[0_1px_2px_rgba(23,35,63,0.04)] sm:p-6">
-        <div className="flex flex-col gap-2.5">
-          <p className="w-fit rounded-md bg-cms-subtle px-2 py-1 font-mono text-xs font-medium tracking-wide text-cms-ink/80">
+      <header className="relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl bg-cms-deep p-6 text-cms-surface shadow-[0_18px_40px_-20px_rgba(23,27,77,0.6)] sm:p-8">
+        <div className="flex flex-col gap-3">
+          <p className="w-fit rounded-md bg-cms-surface/10 px-2 py-1 font-mono text-xs font-medium tracking-wide text-cms-gold ring-1 ring-inset ring-cms-surface/15">
             <span className="sr-only">Tracking reference </span>
             {complaint.trackingNumber}
           </p>
-          <h1 className="max-w-3xl text-balance break-words text-xl font-semibold leading-snug tracking-tight text-cms-ink [overflow-wrap:anywhere] sm:text-2xl">
+          <h1 className="max-w-3xl text-balance break-words font-display text-2xl font-bold leading-tight tracking-tight text-cms-surface [overflow-wrap:anywhere] sm:text-3xl">
             {complaint.subject}
           </h1>
         </div>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-cms-line pt-4 sm:grid-cols-4">
-          <MetaItem label="Status">
-            <StatusBadge status={complaint.status} />
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-cms-surface/15 pt-5 sm:grid-cols-4">
+          <MetaItem label="Status" inverse>
+            <span className="inline-flex w-fit rounded-md bg-cms-surface">
+              <StatusBadge status={complaint.status} />
+            </span>
           </MetaItem>
-          <MetaItem label="Category">
+          <MetaItem label="Category" inverse>
             <span className="block truncate font-medium">{complaint.categoryName ?? 'Uncategorized'}</span>
           </MetaItem>
-          <MetaItem label="Student">
+          <MetaItem label="Student" inverse>
             <span className="block truncate font-medium">{studentName}</span>
           </MetaItem>
-          <MetaItem label="Submitted">
+          <MetaItem label="Submitted" inverse>
             <time dateTime={complaint.createdAt} className="flex flex-col">
               <span className="font-medium tabular-nums">
                 {formatDate(complaint.createdAt, { day: 'numeric', month: 'short', year: 'numeric' })}
               </span>
-              <span className="text-xs text-cms-muted">{formatRelativeTime(complaint.createdAt)}</span>
+              <span className="text-xs text-cms-surface/55">{formatRelativeTime(complaint.createdAt)}</span>
             </time>
           </MetaItem>
         </dl>

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { AlertCircle, ChevronLeft, ChevronRight, Inbox, SearchX } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { PublicComplaintStatus } from '@/lib/complaints/status';
-import { StatusSummary } from './status-summary';
+import { STATUS_LABEL, type PublicComplaintStatus } from '@/lib/complaints/status';
+import { CommandBand } from './command-band';
 import { QueueFilters, type ActiveFilter } from './queue-filters';
 import { ComplaintQueue, type QueueItem } from './complaint-queue';
 import { EmptyState } from './empty-state';
@@ -15,6 +15,7 @@ export type InboxPagination = {
 };
 
 export type InboxViewProps = {
+  staffName: string;
   statusCounts: Record<PublicComplaintStatus, number>;
   allTotal: number;
   activeStatus: PublicComplaintStatus | '';
@@ -34,6 +35,7 @@ export type InboxViewProps = {
 };
 
 export function InboxView({
+  staffName,
   statusCounts,
   allTotal,
   activeStatus,
@@ -51,43 +53,29 @@ export function InboxView({
   pagination,
   retryHref,
 }: InboxViewProps) {
-  const openCount = statusCounts.NEW + statusCounts.UNDER_REVIEW;
-
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-balance text-2xl font-semibold tracking-tight text-cms-ink sm:text-[28px]">
-            Complaint inbox
-          </h1>
-          <p className="max-w-xl text-pretty text-sm leading-relaxed text-cms-muted">
-            Review incoming student concerns, move each case forward, and keep students informed.
-          </p>
-        </div>
-        {!hasError && (
-          <dl className="flex shrink-0 items-center gap-5 text-sm">
-            <div className="flex flex-col gap-0.5">
-              <dt className="text-xs text-cms-muted">Open cases</dt>
-              <dd className="font-semibold tabular-nums text-cms-ink">{openCount}</dd>
-            </div>
-            <span className="h-8 w-px bg-cms-line" aria-hidden="true" />
-            <div className="flex flex-col gap-0.5">
-              <dt className="text-xs text-cms-muted">On record</dt>
-              <dd className="font-semibold tabular-nums text-cms-ink">{allTotal}</dd>
-            </div>
-          </dl>
-        )}
-      </div>
-
-      {!hasError && <StatusSummary counts={statusCounts} activeStatus={activeStatus} hrefFor={hrefFor} />}
+      <CommandBand
+        staffName={staffName}
+        counts={statusCounts}
+        allTotal={allTotal}
+        activeStatus={activeStatus}
+        hrefFor={hrefFor}
+        countsUnavailable={hasError}
+      />
 
       <section
         aria-labelledby="queue-heading"
-        className="overflow-hidden rounded-xl border border-cms-line bg-cms-surface shadow-[0_1px_2px_rgba(23,35,63,0.04)]"
+        className="overflow-hidden rounded-2xl border border-cms-line bg-cms-surface shadow-[0_1px_3px_rgba(23,35,63,0.06)]"
       >
-        <h2 id="queue-heading" className="sr-only">
-          Complaint queue
-        </h2>
+        <div className="flex items-end justify-between gap-3 px-4 pt-5 sm:px-5">
+          <div className="flex flex-col gap-0.5">
+            <h2 id="queue-heading" className="font-display text-lg font-bold tracking-tight text-cms-ink">
+              {activeStatus ? `${STATUS_LABEL[activeStatus]} complaints` : 'Complaint inbox'}
+            </h2>
+            <p className="text-sm text-cms-muted">Open a case to review it, update its status, or message the student.</p>
+          </div>
+        </div>
         <QueueFilters
           queryText={queryText}
           categoryId={categoryId}

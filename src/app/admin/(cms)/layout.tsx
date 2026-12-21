@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getStudentAffairsContext } from '@/features/staff/auth/actions';
 import { CmsShell } from '@/components/admin/cms-shell';
-import { cmsSans } from '../fonts';
+import { cmsDisplay, cmsSans } from '../fonts';
 
 export const metadata: Metadata = {
   title: 'CMS · Unity Student Support',
@@ -15,7 +15,7 @@ export default async function AdminCmsLayout({ children }: { children: React.Rea
   }
 
   return (
-    <div className={`${cmsSans.variable} font-sans`}>
+    <div className={`${cmsSans.variable} ${cmsDisplay.variable} font-sans`}>
       <CmsShell staff={{ fullName: staff.fullName, email: staff.email }}>{children}</CmsShell>
     </div>
   );

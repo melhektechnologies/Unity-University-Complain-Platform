@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ExternalLink, Inbox, LogOut, Menu, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ExternalLink, LogOut, Menu, X } from 'lucide-react';
+import { GlobalSearch } from './global-search';
+import { QueueNav } from './queue-nav';
 import { UniversitySeal } from './university-seal';
 
 type StaffIdentity = { fullName: string; email: string };
@@ -29,7 +30,6 @@ function SidebarContent({
   pathname: string;
   onNavigate?: () => void;
 }) {
-  const inboxActive = pathname.startsWith('/admin/dashboard') || pathname.startsWith('/admin/complaints');
   const displayName = staff.fullName?.trim() || 'Student Dean';
 
   return (
@@ -44,28 +44,18 @@ function SidebarContent({
 
       <div className="mx-5 h-px bg-cms-surface/10" aria-hidden="true" />
 
-      <nav aria-label="CMS" className="flex flex-1 flex-col gap-1 px-3 pt-5">
-        <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-cms-surface/45">
-          Workspace
-        </p>
-        <Link
-          href="/admin/dashboard"
-          onClick={onNavigate}
-          aria-current={inboxActive ? 'page' : undefined}
-          className={cn(
-            'group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors',
-            inboxActive
-              ? 'bg-cms-surface/10 text-cms-surface'
-              : 'text-cms-surface/70 hover:bg-cms-surface/5 hover:text-cms-surface'
-          )}
-        >
-          {inboxActive && (
-            <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-cms-gold" aria-hidden="true" />
-          )}
-          <Inbox className={cn('size-4', inboxActive ? 'text-cms-gold' : 'text-cms-surface/60')} aria-hidden="true" />
-          Complaint inbox
-        </Link>
-        <Link
+      <nav aria-label="CMS" className="flex flex-1 flex-col gap-6 overflow-y-auto px-3 pt-5">
+        <div className="flex flex-col gap-1">
+          <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cms-surface/45">
+            Complaints
+          </p>
+          <QueueNav pathname={pathname} onNavigate={onNavigate} />
+        </div>
+        <div className="flex flex-col gap-1">
+          <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cms-surface/45">
+            Public site
+          </p>
+          <Link
           href="/"
           onClick={onNavigate}
           className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-cms-surface/60 transition-colors hover:bg-cms-surface/5 hover:text-cms-surface"
@@ -73,6 +63,7 @@ function SidebarContent({
           <ExternalLink className="size-4 text-cms-surface/50" aria-hidden="true" />
           Student support site
         </Link>
+        </div>
       </nav>
 
       <div className="m-3 rounded-xl border border-cms-surface/10 bg-cms-surface/[0.04] p-3">
@@ -182,6 +173,7 @@ export function CmsShell({ staff, children }: { staff: StaffIdentity; children: 
               </li>
             </ol>
           </nav>
+          <GlobalSearch />
         </div>
       </header>
 

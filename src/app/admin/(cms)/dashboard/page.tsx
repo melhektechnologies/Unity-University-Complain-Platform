@@ -203,6 +203,7 @@ export default async function AdminDashboardPage({
 
   return (
     <InboxView
+      staffName={staff.fullName ?? ''}
       statusCounts={statusCounts}
       allTotal={allTotal}
       activeStatus={activeStatus}
