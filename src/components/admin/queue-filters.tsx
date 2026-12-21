@@ -34,6 +34,7 @@ export function QueueFilters({
             aria-hidden="true"
           />
           <input
+            id="inbox-search"
             type="search"
             name="q"
             defaultValue={queryText}
@@ -66,10 +67,10 @@ export function QueueFilters({
         </button>
       </form>
 
-      {activeFilters.length > 0 && (
+      {activeFilters.some((filter) => filter.key !== 'status') && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="font-medium text-cms-muted">Filtered by</span>
-          {activeFilters.map((filter) => (
+          {activeFilters.filter((filter) => filter.key !== 'status').map((filter) => (
             <Link
               key={filter.key}
               href={filter.removeHref}

@@ -100,6 +100,19 @@ export function CmsShell({ staff, children }: { staff: StaffIdentity; children: 
   const { section, title } = pageContext(pathname);
 
   useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || menuOpen) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+      const search = document.getElementById('inbox-search') ?? document.getElementById('cms-global-search');
+      if (!(search instanceof HTMLInputElement) || search.getClientRects().length === 0) return;
+      event.preventDefault();
+      search.focus();
+    }
+    window.addEventListener('keydown', focusSearch);
+    return () => window.removeEventListener('keydown', focusSearch);
+  }, [menuOpen]);
+  useEffect(() => {
     if (!menuOpen) return;
     closeButtonRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
@@ -173,7 +186,7 @@ export function CmsShell({ staff, children }: { staff: StaffIdentity; children: 
               </li>
             </ol>
           </nav>
-          <GlobalSearch />
+          {pathname.startsWith('/admin/complaints/') && <GlobalSearch />}
         </div>
       </header>
 

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { AlertCircle, ChevronLeft, ChevronRight, Inbox, SearchX } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { STATUS_LABEL, type PublicComplaintStatus } from '@/lib/complaints/status';
-import { CommandBand } from './command-band';
+import { type PublicComplaintStatus } from '@/lib/complaints/status';
+import { InboxHeading, StatusFilters } from './command-band';
 import { QueueFilters, type ActiveFilter } from './queue-filters';
 import { ComplaintQueue, type QueueItem } from './complaint-queue';
 import { EmptyState } from './empty-state';
@@ -55,27 +55,19 @@ export function InboxView({
 }: InboxViewProps) {
   return (
     <div className="flex flex-col gap-6">
-      <CommandBand
-        staffName={staffName}
-        counts={statusCounts}
-        allTotal={allTotal}
-        activeStatus={activeStatus}
-        hrefFor={hrefFor}
-        countsUnavailable={hasError}
-      />
+      <InboxHeading staffName={staffName} counts={statusCounts} countsUnavailable={hasError} />
 
       <section
-        aria-labelledby="queue-heading"
+        aria-label="Complaint inbox"
         className="overflow-hidden rounded-2xl border border-cms-line bg-cms-surface shadow-[0_1px_3px_rgba(23,35,63,0.06)]"
       >
-        <div className="flex items-end justify-between gap-3 px-4 pt-5 sm:px-5">
-          <div className="flex flex-col gap-0.5">
-            <h2 id="queue-heading" className="font-display text-lg font-bold tracking-tight text-cms-ink">
-              {activeStatus ? `${STATUS_LABEL[activeStatus]} complaints` : 'Complaint inbox'}
-            </h2>
-            <p className="text-sm text-cms-muted">Open a case to review it, update its status, or message the student.</p>
-          </div>
-        </div>
+        <StatusFilters
+          counts={statusCounts}
+          allTotal={allTotal}
+          activeStatus={activeStatus}
+          hrefFor={hrefFor}
+          countsUnavailable={hasError}
+        />
         <QueueFilters
           queryText={queryText}
           categoryId={categoryId}

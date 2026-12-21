@@ -58,7 +58,7 @@ function AgeChip({ status, createdAt }: { status: string; createdAt: string }) {
         tone
       )}
     >
-      {days === 0 ? 'Waiting since today' : `Waiting ${days}d`}
+      {publicStatus === 'NEW' ? (days === 0 ? 'New today' : `Waiting ${days}d`) : (days === 0 ? 'Open today' : `Open ${days}d`)}
     </span>
   );
 }
