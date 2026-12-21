@@ -42,7 +42,7 @@ export default async function ComplaintDetailPage({ params }: { params: { id: st
       <section className="flex flex-col justify-between gap-5 border-b border-border pb-6 sm:flex-row sm:items-start">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary/70">Case file</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">{complaint.subject}</h1>
+          <h1 className="mt-2 max-w-4xl break-words text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl">{complaint.subject}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
             <span className="font-mono font-medium text-foreground">{complaint.tracking_number}</span><span aria-hidden="true">·</span>
             <span>{category?.name ?? 'Uncategorized'}</span><span aria-hidden="true">·</span><span>Received {formatRelativeTime(complaint.created_at)}</span>
@@ -51,11 +51,11 @@ export default async function ComplaintDetailPage({ params }: { params: { id: st
         <Badge className="w-fit shrink-0 px-3 py-1" variant={getStatusBadge(complaint.status) as Parameters<typeof Badge>[0]['variant']}>{getStatusLabel(complaint.status)}</Badge>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6">
         <div className="flex flex-col gap-5">
           <Card>
             <CardHeader className="border-b border-border pb-4"><div className="flex items-center gap-3"><span className="flex size-9 items-center justify-center rounded-md bg-muted text-primary"><FileText className="size-4" /></span><div><CardTitle className="text-base">Concern details</CardTitle><p className="mt-1 text-xs text-muted-foreground">Submitted by {identity?.student_name ?? 'Student'}</p></div></div></CardHeader>
-            <CardContent className="pt-5"><p className="whitespace-pre-wrap text-sm leading-7 text-foreground">{complaint.description}</p></CardContent>
+            <CardContent className="pt-5"><p className="max-w-[72ch] whitespace-pre-wrap break-words text-[15px] leading-7 text-foreground [overflow-wrap:anywhere]">{complaint.description}</p></CardContent>
           </Card>
 
           <Card>

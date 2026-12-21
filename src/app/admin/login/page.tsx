@@ -49,27 +49,27 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen bg-background lg:grid-cols-[1.05fr_0.95fr]">
-      <section className="relative hidden min-h-screen overflow-hidden bg-primary text-primary-foreground lg:flex lg:flex-col lg:justify-between">
+    <main className="grid min-h-screen bg-background md:grid-cols-[0.94fr_1.06fr] lg:grid-cols-[1.02fr_0.98fr]">
+      <section className="relative hidden min-h-screen overflow-hidden bg-primary text-primary-foreground md:flex md:flex-col md:justify-between">
         <Image src="/images/student-support-campus.png" alt="Unity University campus" fill priority sizes="(min-width: 1024px) 52vw, 0vw" className="object-cover" />
         <div className="absolute inset-0 bg-primary/85" aria-hidden="true" />
         <div className="relative z-10 flex items-center gap-4 px-10 py-10 xl:px-16">
           <SealMark size={60} />
           <div><p className="text-lg font-semibold tracking-tight">Unity University</p><p className="mt-1 text-sm text-primary-foreground/70">Office of Student Affairs</p></div>
         </div>
-        <div className="relative z-10 max-w-2xl px-10 pb-10 xl:px-16 xl:pb-16">
+        <div className="relative z-10 max-w-2xl px-8 pb-10 md:px-9 xl:px-16 xl:pb-16">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/75"><span className="size-2 rounded-full bg-university-gold" />Staff workspace</p>
-          <h1 className="mt-5 max-w-xl text-4xl font-semibold leading-tight tracking-tight text-balance xl:text-5xl">A thoughtful process for every student concern.</h1>
+          <h2 className="mt-5 max-w-xl text-4xl font-semibold leading-tight tracking-tight text-balance xl:text-5xl">A thoughtful process for every student concern.</h2>
           <p className="mt-5 max-w-lg text-base leading-7 text-primary-foreground/75">Sign in with your Unity University staff account to review cases and support students with care.</p>
           <div className="mt-8 flex items-center gap-3 border-t border-primary-foreground/20 pt-5 text-sm text-primary-foreground/80"><ShieldCheck className="size-5 text-university-gold" aria-hidden="true" />Protected staff access</div>
           <p className="mt-10 text-xs text-primary-foreground/60">© {new Date().getFullYear()} Unity University · Ethiopia</p>
         </div>
       </section>
 
-      <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8">
+      <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8 md:px-7 lg:px-12">
         <div className="w-full max-w-md">
-          <div className="mb-9 flex items-center gap-3 lg:hidden"><SealMark size={48} /><div><p className="text-sm font-semibold text-primary">Unity University</p><p className="text-xs text-muted-foreground">Office of Student Affairs</p></div></div>
-          <div className="mb-7"><p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary/75">Staff access</p><h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground">Welcome back</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">Sign in to continue to the Student Affairs workspace.</p></div>
+          <div className="mb-9 flex items-center gap-3 md:hidden"><SealMark size={48} /><div><p className="text-sm font-semibold text-primary">Unity University</p><p className="text-xs text-muted-foreground">Office of Student Affairs</p></div></div>
+          <div className="mb-7"><p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary/75">Student Affairs · Staff access</p><h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Student Dean sign in</h1><p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">Sign in with your university account to review and manage student concerns.</p></div>
           <Card className="border-border bg-card shadow-lg shadow-primary/5">
             <CardHeader className="pb-5"><CardTitle className="flex items-center gap-2 text-base"><LockKeyhole className="size-4 text-primary" aria-hidden="true" />Sign in to your account</CardTitle><CardDescription>Use your Unity University staff credentials.</CardDescription></CardHeader>
             <CardContent><form className="flex flex-col gap-5" onSubmit={form.handleSubmit(onSubmit)}>

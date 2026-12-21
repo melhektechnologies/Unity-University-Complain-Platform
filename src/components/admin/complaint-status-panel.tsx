@@ -92,15 +92,15 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
       </CardHeader>
       <CardContent className="flex flex-col gap-5 pt-4">
         <section className="flex flex-col gap-3">
-          <div className="space-y-0.5 text-xs text-slate-500">
+          <div className="flex flex-col gap-1.5 text-xs text-muted-foreground">
             <p>
               Current:{' '}
-              <span className="font-medium text-slate-700">{getStatusLabel(currentStatus)}</span>
+              <span className="font-semibold text-foreground">{getStatusLabel(currentStatus)}</span>
             </p>
             {isLeanStatus(currentStatus) ? (
-              <p className="text-slate-400">{STATUS_HINT[currentStatus]}</p>
+              <p className="leading-5">{STATUS_HINT[currentStatus]}</p>
             ) : (
-              <p className="text-slate-400">
+              <p className="leading-5">
                 This case uses an older workflow state. Its saved value stays unchanged until you
                 choose a supported next step.
               </p>
@@ -108,7 +108,7 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
           </div>
 
           {available.length === 0 ? (
-            <p className="text-xs italic text-slate-400">
+            <p className="text-xs italic text-muted-foreground">
               {currentStatus === 'CLOSED'
                 ? 'This complaint is closed.'
                 : 'This older workflow value has no supported transition in the current database rules.'}
@@ -123,10 +123,10 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
                       key={status}
                       type="button"
                       onClick={() => setSelectedStatus(status === selectedStatus ? '' : status)}
-                      className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`min-h-9 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                         selectedStatus === status
-                          ? 'border-[#302E83] bg-[#302E83] text-white'
-                          : 'border-slate-300 bg-white text-slate-600 hover:border-[#302E83]'
+                          ? 'border-primary bg-primary text-primary-foreground'
+                          : 'border-border bg-card text-foreground hover:border-primary/50 hover:bg-muted'
                       }`}
                     >
                       {STATUS_LABEL[status]}
@@ -140,7 +140,7 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
                   type="button"
                   onClick={handleStatusUpdate}
                   disabled={statusLoading}
-                  className="h-8 w-full bg-[#302E83] text-xs text-white hover:bg-[#252367]"
+                  className="min-h-10 w-full text-sm"
                 >
                   {statusLoading ? (
                     <><Loader2 className="mr-1.5 size-3.5 animate-spin" />Updating…</>
@@ -167,7 +167,7 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
               maxLength={2000}
               value={publicMessage}
               onChange={(event) => setPublicMessage(event.target.value)}
-              className="resize-none border-[#008080]/40 text-xs"
+              className="min-h-24 resize-y text-sm leading-6"
             />
             {messageError && <InlineMessage error>{messageError}</InlineMessage>}
             {messageSaved && <InlineMessage>Message sent to the student.</InlineMessage>}
@@ -176,7 +176,7 @@ export function ComplaintStatusPanel({ complaintId, currentStatus }: Props) {
               variant="outline"
               onClick={handlePublicMessage}
               disabled={messageLoading || publicMessage.trim().length < 10}
-              className="h-8 w-full text-xs"
+              className="min-h-10 w-full text-sm"
             >
               {messageLoading ? (
                 <><Loader2 className="mr-1.5 size-3.5 animate-spin" />Sending…</>
