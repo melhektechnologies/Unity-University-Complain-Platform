@@ -1,17 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowRight, Loader2, AlertCircle, LockKeyhole, ShieldCheck } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { AlertCircle, ArrowRight, Inbox, Loader2, LockKeyhole, MessageSquare, Workflow } from 'lucide-react';
+import { UniversitySeal } from '@/components/admin/university-seal';
+import { cmsSans } from '../fonts';
 
 const LoginSchema = z.object({
   email: z.string().email('Enter a valid email address'),
@@ -20,23 +17,14 @@ const LoginSchema = z.object({
 
 type LoginForm = z.infer<typeof LoginSchema>;
 
-function SealMark({ size }: { size: number }) {
-  return (
-    <span
-      className="inline-flex shrink-0 items-center justify-center rounded-full border-2 border-university-gold bg-white p-0.5 shadow-sm"
-      style={{ width: size, height: size }}
-    >
-      <Image
-        src="/images/unity-seal.jpg"
-        alt="Unity University seal"
-        width={size}
-        height={size}
-        className="size-full rounded-full object-contain"
-        priority
-      />
-    </span>
-  );
-}
+const WORKSPACE_POINTS = [
+  { icon: Inbox, text: 'Review every student complaint in one inbox' },
+  { icon: Workflow, text: 'Move cases from New to Closed with a clear history' },
+  { icon: MessageSquare, text: 'Send updates students see on their tracking page' },
+];
+
+const inputClass =
+  'h-11 w-full rounded-lg border border-cms-line bg-cms-surface px-3 text-sm text-cms-ink placeholder:text-cms-muted/80 transition-colors hover:border-cms-indigo/30 focus-visible:border-cms-indigo focus-visible:ring-cms-indigo/25 focus-visible:ring-offset-0 aria-[invalid=true]:border-red-400';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -75,157 +63,141 @@ export default function AdminLoginPage() {
     }
   }
 
-  return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      {/* Brand panel */}
-      <section className="relative hidden overflow-hidden bg-primary px-10 py-12 text-white lg:flex lg:flex-col lg:justify-between xl:px-16">
-        <div
-          className="absolute -right-28 -top-28 size-[26rem] rounded-full border border-white/10"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -right-12 -top-12 size-[22rem] rounded-full border border-university-gold/25"
-          aria-hidden="true"
-        />
+  const emailError = form.formState.errors.email;
+  const passwordError = form.formState.errors.password;
 
-        <Link
-          href="/"
-          className="relative inline-flex w-fit items-center gap-4 rounded-sm"
-          aria-label="Unity University Student Support home"
-        >
-          <SealMark size={64} />
+  return (
+    <div className={`${cmsSans.variable} grid min-h-screen bg-cms-canvas font-sans text-cms-ink lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]`}>
+      <section className="hidden flex-col justify-between bg-cms-deep px-10 py-10 text-cms-surface lg:flex xl:px-14">
+        <Link href="/" className="inline-flex w-fit items-center gap-3 rounded-md" aria-label="Unity University Student Support home">
+          <UniversitySeal size={44} priority decorative />
           <span>
-            <span className="block text-lg font-semibold tracking-wide">Unity University</span>
-            <span className="mt-1 block text-sm text-white/65">Office of Student Affairs</span>
+            <span className="block text-sm font-semibold">Unity University</span>
+            <span className="block text-xs text-cms-surface/60">Office of Student Affairs</span>
           </span>
         </Link>
 
-        <div className="relative max-w-xl pb-8">
-          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/65">
-            <span className="size-2 rounded-full bg-university-gold" />
-            Staff workspace
-          </p>
-          <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight xl:text-5xl">
-            A thoughtful process for every student concern.
-          </h1>
-          <p className="mt-5 max-w-lg text-base leading-7 text-white/70">
-            Sign in with your Unity University staff account to access the complaint queue and case
-            information available to your role.
-          </p>
-          <div className="mt-8 flex items-center gap-3 border-t border-white/15 pt-5 text-sm text-white/70">
-            <ShieldCheck className="size-5 text-university-gold" aria-hidden="true" />
-            Protected staff access
+        <div className="flex max-w-md flex-col gap-8">
+          <div className="flex flex-col gap-4">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cms-gold">
+              Student Affairs CMS
+            </p>
+            <h1 className="text-balance text-3xl font-semibold leading-tight tracking-tight xl:text-4xl">
+              Every student concern, handled with care and on record.
+            </h1>
           </div>
+          <ul className="flex flex-col gap-4 border-t border-cms-surface/10 pt-6">
+            {WORKSPACE_POINTS.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-start gap-3 text-sm leading-relaxed text-cms-surface/75">
+                <Icon className="mt-0.5 size-4 shrink-0 text-cms-gold" aria-hidden="true" />
+                {text}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <p className="relative text-xs text-white/45">
-          © {new Date().getFullYear()} Unity University · Ethiopia
-        </p>
+        <p className="text-xs text-cms-surface/45">© {new Date().getFullYear()} Unity University · Ethiopia</p>
       </section>
 
-      {/* Form panel */}
-      <section className="flex items-center justify-center px-4 py-10 sm:px-8">
-        <div className="w-full max-w-md space-y-7">
+      <main className="flex items-center justify-center px-4 py-10 sm:px-8">
+        <div className="flex w-full max-w-sm flex-col gap-8">
           <div className="flex items-center gap-3 lg:hidden">
-            <SealMark size={48} />
+            <UniversitySeal size={44} priority />
             <div>
-              <p className="text-sm font-semibold text-primary">Unity University</p>
-              <p className="text-xs text-muted-foreground">Office of Student Affairs</p>
+              <p className="text-sm font-semibold text-cms-ink">Unity University</p>
+              <p className="text-xs text-cms-muted">Office of Student Affairs</p>
             </div>
           </div>
 
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary/70">
-              Staff access
-            </p>
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900">Welcome back</h2>
-            <p className="text-sm leading-6 text-muted-foreground">
-              Sign in to continue to the Student Affairs workspace.
+          <div className="flex flex-col gap-2">
+            <h2 className="text-2xl font-semibold tracking-tight text-cms-ink">Student Dean sign-in</h2>
+            <p className="text-sm leading-relaxed text-cms-muted">
+              Use your Unity University staff credentials to open the complaint inbox.
             </p>
           </div>
 
-          <Card className="border-primary/10 bg-white shadow-[0_18px_55px_-36px_rgba(49,46,129,0.4)]">
-            <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <span className="inline-flex size-8 items-center justify-center rounded-lg bg-university-gold-soft text-primary">
-                  <LockKeyhole className="size-4" aria-hidden="true" />
-                </span>
-                Sign in to your account
-              </CardTitle>
-              <CardDescription>Use your Unity University staff credentials.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form className="flex flex-col gap-5" onSubmit={form.handleSubmit(onSubmit)}>
-                <div className="flex flex-col gap-2">
-                  <Label htmlFor="email">Email address</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="you@unity.edu.et"
-                    autoComplete="username"
-                    aria-invalid={!!form.formState.errors.email}
-                    {...form.register('email')}
-                  />
-                  {form.formState.errors.email && (
-                    <p className="text-xs text-red-600">{form.formState.errors.email.message}</p>
-                  )}
-                </div>
+          <form className="flex flex-col gap-5" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="email" className="text-sm font-medium text-cms-ink">
+                Email address
+              </label>
+              <input
+                id="email"
+                type="email"
+                placeholder="you@unity.edu.et"
+                autoComplete="username"
+                aria-invalid={!!emailError}
+                aria-describedby={emailError ? 'email-error' : undefined}
+                className={inputClass}
+                {...form.register('email')}
+              />
+              {emailError && (
+                <p id="email-error" className="text-xs text-red-600">
+                  {emailError.message}
+                </p>
+              )}
+            </div>
 
-                <div className="flex flex-col gap-2">
-                  <Label htmlFor="password">Password</Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    autoComplete="current-password"
-                    aria-invalid={!!form.formState.errors.password}
-                    {...form.register('password')}
-                  />
-                  {form.formState.errors.password && (
-                    <p className="text-xs text-red-600">{form.formState.errors.password.message}</p>
-                  )}
-                </div>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="password" className="text-sm font-medium text-cms-ink">
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                aria-invalid={!!passwordError}
+                aria-describedby={passwordError ? 'password-error' : undefined}
+                className={inputClass}
+                {...form.register('password')}
+              />
+              {passwordError && (
+                <p id="password-error" className="text-xs text-red-600">
+                  {passwordError.message}
+                </p>
+              )}
+            </div>
 
-                {error && (
-                  <div className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                    {error}
-                  </div>
-                )}
+            {error && (
+              <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+                <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                {error}
+              </div>
+            )}
 
-                <Button
-                  type="submit"
-                  disabled={isLoading}
-                  className="min-h-11 w-full bg-primary text-primary-foreground hover:bg-university-indigo-deep"
-                >
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Signing in…
-                    </>
-                  ) : (
-                    <>
-                      Sign in
-                      <ArrowRight className="ml-2 size-4" aria-hidden="true" />
-                    </>
-                  )}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-cms-indigo px-4 text-sm font-medium text-cms-surface transition-colors hover:bg-cms-indigo-hover disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  Signing in…
+                </>
+              ) : (
+                <>
+                  Sign in
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </form>
 
-          <p className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <LockKeyhole className="size-3.5" aria-hidden="true" />
-            Secure staff sign-in
-          </p>
-
-          <p className="text-center text-sm text-muted-foreground">
-            Not staff?{' '}
-            <Link href="/" className="font-medium text-primary underline-offset-4 hover:underline">
-              Go to student support
-            </Link>
-          </p>
+          <div className="flex flex-col gap-3 border-t border-cms-line pt-6 text-sm text-cms-muted">
+            <p className="flex items-center gap-2 text-xs">
+              <LockKeyhole className="size-3.5" aria-hidden="true" />
+              Access is limited to Student Affairs staff.
+            </p>
+            <p>
+              Not staff?{' '}
+              <Link href="/" className="font-medium text-cms-indigo underline-offset-4 hover:underline">
+                Go to student support
+              </Link>
+            </p>
+          </div>
         </div>
-      </section>
+      </main>
     </div>
   );
 }

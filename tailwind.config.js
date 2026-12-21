@@ -56,6 +56,18 @@ module.exports = {
           gold: 'hsl(var(--university-gold))',
           'gold-soft': 'hsl(var(--university-gold-soft))',
         },
+        cms: {
+          deep: '#201F56',
+          indigo: '#302E83',
+          'indigo-hover': '#28266F',
+          gold: '#E8C547',
+          canvas: '#F6F7FA',
+          surface: '#FFFFFF',
+          ink: '#17233F',
+          muted: '#64748B',
+          line: '#E2E8F0',
+          subtle: '#F1F3F8',
+        },
         institutional: {
           navy: '#302E83',
           'navy-light': '#252367',
