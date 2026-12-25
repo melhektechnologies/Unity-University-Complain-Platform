@@ -22,13 +22,13 @@ export function InboxHeading({
   const firstName = staffName.trim().split(/\s+/)[0];
   return (
     <header className="flex flex-col gap-1.5">
-      <p className="text-sm font-medium text-cms-indigo">Student Affairs</p>
+      <p className="text-sm font-semibold text-cms-indigo">Student Affairs</p>
       <h1 className="font-display text-3xl font-bold tracking-tight text-cms-ink sm:text-4xl">
         Complaint inbox
       </h1>
-      <p className="text-sm leading-relaxed text-cms-muted sm:text-base">
+      <p className="text-base leading-relaxed text-cms-muted">
         {countsUnavailable
-          ? 'Case counts are temporarily unavailable.'
+          ? 'Complaint counts are temporarily unavailable.'
           : (firstName ? 'Welcome, ' + firstName + '. ' : '') + inboxSummary(counts)}
       </p>
     </header>
@@ -62,7 +62,7 @@ export function StatusFilters({
                 href={hrefFor(status)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-h-12 items-center gap-2 whitespace-nowrap border-b-2 px-2 text-sm font-medium transition-colors sm:px-3',
+                  'inline-flex min-h-12 items-center gap-2 whitespace-nowrap border-b-[3px] px-2 text-[15px] font-medium transition-colors sm:px-3',
                   active
                     ? 'border-cms-indigo text-cms-indigo'
                     : 'border-transparent text-cms-muted hover:border-cms-line hover:text-cms-ink'
@@ -70,10 +70,12 @@ export function StatusFilters({
               >
                 {label}
                 {!countsUnavailable && (
-                  <span className={cn(
-                    'rounded-full px-2 py-0.5 text-xs tabular-nums',
-                    active ? 'bg-cms-indigo/10 text-cms-indigo' : 'bg-cms-subtle text-cms-muted'
-                  )}>
+                  <span
+                    className={cn(
+                      'rounded-full px-2 py-0.5 text-[13px] tabular-nums',
+                      active ? 'bg-cms-indigo/10 text-cms-indigo' : 'bg-cms-subtle text-cms-muted'
+                    )}
+                  >
                     {count}
                   </span>
                 )}

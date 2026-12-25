@@ -68,8 +68,8 @@ export default function ConfirmationPage() {
         <div>
           <p className="text-sm font-semibold text-emerald-800">Complaint submitted successfully</p>
           <p className="mt-0.5 text-xs text-emerald-700">
-            Student Affairs has received your case. Save your tracking details below to check
-            status later.
+            Student Affairs has received your complaint. Save your tracking details below to
+            check your status later.
           </p>
         </div>
       </div>
@@ -172,7 +172,7 @@ export default function ConfirmationPage() {
       <p className="text-center text-xs text-slate-400">
         Return to{' '}
         <Link href="/" className="underline hover:text-slate-600">
-          Student Portal
+          Student Support
         </Link>
       </p>
     </div>

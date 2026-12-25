@@ -149,7 +149,7 @@ export default function SubmitComplaintPage() {
           Student Affairs · New complaint
         </p>
         <h1 className="text-2xl font-semibold tracking-tight text-[#302E83] sm:text-3xl">
-          Submit a campus complaint
+          Submit a complaint
         </h1>
         <p className="text-sm leading-6 text-slate-600">
           Tell Student Affairs what happened. After you submit, you will receive a tracking number

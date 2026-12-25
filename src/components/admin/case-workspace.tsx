@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronLeft, Download, Eye, FileText, Mail, MessageSquare, Phone } from 'lucide-react';
+import { ChevronLeft, Download, FileText, Mail, MessageSquare, Phone } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
 import { ComplaintStatusPanel } from './complaint-status-panel';
 import { StudentMessagePanel } from './student-message-panel';
@@ -52,11 +52,11 @@ function fileKind(mimeType: string, fileName: string): string {
   return mimeType.split('/').pop()?.toUpperCase() ?? 'FILE';
 }
 
-function MetaItem({ label, inverse, children }: { label: string; inverse?: boolean; children: React.ReactNode }) {
+function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <dt className={inverse ? 'text-xs text-cms-surface/55' : 'text-xs text-cms-muted'}>{label}</dt>
-      <dd className={inverse ? 'min-w-0 text-sm text-cms-surface' : 'min-w-0 text-sm text-cms-ink'}>{children}</dd>
+      <dt className="text-sm text-cms-muted">{label}</dt>
+      <dd className="min-w-0 text-[15px] text-cms-ink">{children}</dd>
     </div>
   );
 }
@@ -69,26 +69,33 @@ export function CaseWorkspace({ complaint, identity, attachments, updates, histo
     <div className="flex flex-col gap-6">
       <Link
         href="/admin/dashboard"
-        className="-ml-1 inline-flex w-fit items-center gap-1 rounded-md px-1 text-sm font-medium text-cms-muted transition-colors hover:text-cms-indigo"
+        className="-ml-1 inline-flex min-h-11 w-fit items-center gap-1 rounded-md px-1 text-[15px] font-medium text-cms-muted transition-colors hover:text-cms-indigo"
       >
-        <ChevronLeft className="size-4" aria-hidden="true" /> Back to inbox
+        <ChevronLeft className="size-4" aria-hidden="true" /> Back to complaint inbox
       </Link>
 
       <header className="flex flex-col gap-4 rounded-2xl border border-cms-line bg-cms-surface p-5 shadow-[0_1px_3px_rgba(23,35,63,0.06)] sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-cms-subtle px-2 py-1 font-mono text-xs font-medium text-cms-indigo">
-            <span className="sr-only">Tracking reference </span>{complaint.trackingNumber}
+          <span className="rounded-md bg-cms-subtle px-2 py-1 font-mono text-sm font-medium text-cms-indigo">
+            <span className="sr-only">Tracking number </span>
+            {complaint.trackingNumber}
           </span>
           <StatusBadge status={complaint.status} />
         </div>
         <h1 className="max-w-3xl break-words font-display text-2xl font-bold leading-tight tracking-tight text-cms-ink [overflow-wrap:anywhere] sm:text-3xl">
           {complaint.subject}
         </h1>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-cms-line pt-4 sm:grid-cols-3">
-          <MetaItem label="Category"><span className="break-words font-medium">{complaint.categoryName ?? 'Uncategorized'}</span></MetaItem>
-          <MetaItem label="Student"><span className="break-words font-medium">{studentName}</span></MetaItem>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-cms-line pt-4 sm:grid-cols-3">
+          <MetaItem label="Category">
+            <span className="break-words font-medium">{complaint.categoryName ?? 'Uncategorized'}</span>
+          </MetaItem>
+          <MetaItem label="Student">
+            <span className="break-words font-medium">{studentName}</span>
+          </MetaItem>
           <MetaItem label="Submitted">
-            <time dateTime={complaint.createdAt}>{formatDate(complaint.createdAt, { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+            <time dateTime={complaint.createdAt}>
+              {formatDate(complaint.createdAt, { day: 'numeric', month: 'short', year: 'numeric' })}
+            </time>
           </MetaItem>
         </dl>
       </header>
@@ -96,39 +103,32 @@ export function CaseWorkspace({ complaint, identity, attachments, updates, histo
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] lg:items-start">
         <div className="flex min-w-0 flex-col gap-5 lg:col-start-1 lg:row-start-1">
           <CaseSection id="issue" title="Issue details" description="As written by the student" bodyClassName="px-5 py-5 sm:px-6">
-            <p className="max-w-[68ch] whitespace-pre-wrap text-pretty break-words text-[15px] leading-7 text-cms-ink [overflow-wrap:anywhere]">
+            <p className="max-w-[68ch] whitespace-pre-wrap text-pretty break-words text-base leading-7 text-cms-ink [overflow-wrap:anywhere]">
               {complaint.description}
             </p>
-            {attachments.length === 0 && <p className="mt-3 text-sm text-cms-muted">No attachments.</p>}
+            {attachments.length === 0 && <p className="mt-3 text-[15px] text-cms-muted">No attachments.</p>}
           </CaseSection>
           {attachments.length > 0 && (
             <CaseSection
               id="attachments"
               title="Attachments"
               description="Links expire after one minute. Refresh to renew them."
-              aside={
-                attachments.length > 0 ? (
-                  <span className="rounded-md bg-cms-subtle px-2 py-0.5 text-xs font-medium tabular-nums text-cms-muted">
-                    {attachments.length}
-                  </span>
-                ) : undefined
-              }
               bodyClassName="p-0"
             >
               <ul className="divide-y divide-cms-line">
                 {attachments.map((attachment) => (
-                  <li key={attachment.key} className="flex items-center gap-3 px-5 py-3">
+                  <li key={attachment.key} className="flex items-center gap-3 px-5 py-3.5">
                     <span
-                      className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-cms-subtle text-cms-indigo"
+                      className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-cms-subtle text-cms-indigo"
                       aria-hidden="true"
                     >
-                      <FileText className="size-4" />
+                      <FileText className="size-5" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-cms-ink" title={attachment.fileName}>
+                      <p className="truncate text-[15px] font-medium text-cms-ink" title={attachment.fileName}>
                         {attachment.fileName}
                       </p>
-                      <p className="text-xs text-cms-muted">
+                      <p className="text-sm text-cms-muted">
                         {fileKind(attachment.mimeType, attachment.fileName)} · {formatFileSize(attachment.sizeBytes)}
                       </p>
                     </div>
@@ -137,29 +137,28 @@ export function CaseWorkspace({ complaint, identity, attachments, updates, histo
                         href={attachment.signedUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-cms-line px-3 text-sm font-medium text-cms-ink transition-colors hover:border-cms-indigo/40 hover:text-cms-indigo"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-cms-line px-3 text-[15px] font-medium text-cms-ink transition-colors hover:border-cms-indigo/40 hover:text-cms-indigo"
                       >
                         <Download className="size-4" aria-hidden="true" />
                         Open
                         <span className="sr-only"> {attachment.fileName} (opens in a new tab)</span>
                       </a>
                     ) : (
-                      <span className="shrink-0 text-xs text-cms-muted">Unavailable</span>
+                      <span className="shrink-0 text-sm text-cms-muted">Unavailable</span>
                     )}
                   </li>
-                  ))}
-                </ul>
+                ))}
+              </ul>
             </CaseSection>
           )}
-
         </div>
 
-        <aside className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-label="Case actions">
+        <aside className="flex min-w-0 flex-col gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-label="Complaint actions">
           <ComplaintStatusPanel complaintId={complaint.id} currentStatus={complaint.status} />
           {!isClosed && <StudentMessagePanel complaintId={complaint.id} />}
 
           <CaseSection id="student" title="Student">
-            <dl className="flex flex-col gap-3.5 text-sm">
+            <dl className="flex flex-col gap-4 text-[15px]">
               <MetaItem label="Name">
                 <span className="font-medium">{identity?.studentName ?? '—'}</span>
               </MetaItem>
@@ -169,7 +168,7 @@ export function CaseWorkspace({ complaint, identity, attachments, updates, histo
               <MetaItem label="Phone">
                 {identity?.phone ? (
                   <a href={`tel:${identity.phone}`} className="inline-flex items-center gap-1.5 text-cms-indigo hover:underline">
-                    <Phone className="size-3.5" aria-hidden="true" />
+                    <Phone className="size-4" aria-hidden="true" />
                     {identity.phone}
                   </a>
                 ) : (
@@ -182,7 +181,7 @@ export function CaseWorkspace({ complaint, identity, attachments, updates, histo
                     href={`mailto:${identity.email}`}
                     className="inline-flex items-center gap-1.5 break-all text-cms-indigo hover:underline"
                   >
-                    <Mail className="size-3.5 shrink-0" aria-hidden="true" />
+                    <Mail className="size-4 shrink-0" aria-hidden="true" />
                     {identity.email}
                   </a>
                 ) : (
@@ -200,12 +199,6 @@ export function CaseWorkspace({ complaint, identity, attachments, updates, histo
             id="updates"
             title="Updates sent to the student"
             description="Everything here is visible on the student’s tracking page."
-            aside={
-              <span className="inline-flex items-center gap-1 rounded-md bg-cms-subtle px-2 py-0.5 text-[11px] font-medium text-cms-muted">
-                <Eye className="size-3" aria-hidden="true" />
-                Public
-              </span>
-            }
           >
             {updates.length === 0 ? (
               <EmptyState
@@ -217,14 +210,14 @@ export function CaseWorkspace({ complaint, identity, attachments, updates, histo
             ) : (
               <ol className="flex flex-col gap-3">
                 {updates.map((update) => (
-                  <li key={update.id} className="flex flex-col gap-2 rounded-lg bg-cms-canvas px-4 py-3">
-                    <div className="flex items-center justify-between gap-3 text-xs text-cms-muted">
+                  <li key={update.id} className="flex flex-col gap-2 rounded-lg bg-cms-canvas px-4 py-3.5">
+                    <div className="flex items-center justify-between gap-3 text-sm text-cms-muted">
                       <span className="font-medium text-cms-ink">Student Affairs</span>
                       <time dateTime={update.createdAt} className="tabular-nums">
                         {formatDate(update.createdAt, { day: 'numeric', month: 'short', year: 'numeric' })}
                       </time>
                     </div>
-                    <p className="whitespace-pre-wrap text-pretty break-words text-sm leading-relaxed text-cms-ink [overflow-wrap:anywhere]">
+                    <p className="whitespace-pre-wrap text-pretty break-words text-[15px] leading-relaxed text-cms-ink [overflow-wrap:anywhere]">
                       {update.message}
                     </p>
                   </li>

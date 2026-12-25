@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import {
   COMPLAINT_STATUSES,
   isLeanStatus,
@@ -57,7 +57,7 @@ export default async function AdminDashboardPage({
   const safeSearch = queryText.replace(/[%_,]/g, '');
   const categoryId = (searchParams.category ?? '').trim();
   const parsedPage = Number.parseInt(searchParams.page ?? '1', 10);
-  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? Math.min(parsedPage, 10000) : 1;
 
   const categoriesPromise = supabase
     .from('complaint_categories')
@@ -147,6 +147,20 @@ export default async function AdminDashboardPage({
     queue.error || categoriesResult.error || searchError || totalCount.error || statusCountEntries.some(([, , error]) => error)
   );
   const keepFilters = { q: queryText || undefined, category: categoryId || undefined };
+  const statusParam = activeStatus || undefined;
+
+  // Any page number past the available results returns to the closest valid page
+  // instead of rendering an empty page or an "inbox is clear" state.
+  if (!hasError && (page > totalPages || (totalFiltered === 0 && page > 1))) {
+    const validPage = Math.min(page, totalPages);
+    redirect(
+      makeHref({
+        ...keepFilters,
+        status: statusParam,
+        page: validPage > 1 ? String(validPage) : undefined,
+      })
+    );
+  }
 
   const categories = (categoriesResult.data ?? []) as Array<{ id: string; name: string }>;
   const allTotal = totalCount.count ?? 0;
@@ -194,7 +208,6 @@ export default async function AdminDashboardPage({
 
   const rangeStart = totalFiltered === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
   const rangeEnd = Math.min(page * PAGE_SIZE, totalFiltered);
-  const statusParam = activeStatus || undefined;
   const retryHref = makeHref({
     ...keepFilters,
     status: statusParam,

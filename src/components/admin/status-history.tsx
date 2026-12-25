@@ -33,7 +33,7 @@ export function StatusHistory({ entries }: { entries: HistoryEntry[] }) {
                   aria-hidden="true"
                 />
                 <div className="flex min-w-0 flex-col gap-0.5">
-                  <p className="text-sm text-cms-ink">
+                  <p className="text-[15px] text-cms-ink">
                     {entry.from_status ? (
                       <>
                         <span className="text-cms-muted">{getStatusLabel(entry.from_status)}</span>
@@ -47,7 +47,7 @@ export function StatusHistory({ entries }: { entries: HistoryEntry[] }) {
                       </>
                     )}
                   </p>
-                  <time dateTime={entry.created_at} className="text-xs text-cms-muted">
+                  <time dateTime={entry.created_at} className="text-sm text-cms-muted">
                     {formatDate(entry.created_at, { day: 'numeric', month: 'short', year: 'numeric' })} ·{' '}
                     {formatRelativeTime(entry.created_at)}
                   </time>

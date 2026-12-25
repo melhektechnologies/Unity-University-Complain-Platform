@@ -64,7 +64,7 @@ module.exports = {
           canvas: '#F6F7FA',
           surface: '#FFFFFF',
           ink: '#17233F',
-          muted: '#64748B',
+          muted: '#52607A',
           line: '#E2E8F0',
           subtle: '#F1F3F8',
         },

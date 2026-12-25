@@ -111,11 +111,11 @@ export default function TrackComplaintPage() {
   return (
     <div className="mx-auto max-w-lg space-y-7 sm:space-y-8">
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary/70">
-          Student Affairs · Case lookup
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary/80">
+          Student Affairs · Complaint tracking
         </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#302E83] sm:text-3xl">
-          Track your complaint
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          Track my complaint
         </h1>
         <p className="text-sm leading-6 text-slate-600">
           Enter the tracking number and passcode from your confirmation page to see the latest
@@ -182,12 +182,12 @@ export default function TrackComplaintPage() {
             {isLoading ? (
               <>
                 <Loader2 className="mr-2 size-4 animate-spin" />
-                Looking up…
+                Checking your complaint…
               </>
             ) : (
               <>
                 <Search className="mr-2 size-4" />
-                Look up complaint
+                Track my complaint
               </>
             )}
           </Button>
@@ -201,10 +201,10 @@ export default function TrackComplaintPage() {
           <div>
             <p className="text-sm font-semibold text-amber-800">No complaint found</p>
             <p className="mt-0.5 text-xs text-amber-700">
-              Double-check your tracking number and passcode. If you still cannot find your case,
-              contact Student Affairs through the university’s official contact page.
+              Double-check your tracking number and passcode. If you still cannot find your
+              complaint, contact Student Affairs through the university’s official contact page.
             </p>
-            <a href="https://uu.edu.et/FOE/index.php/contact-us/" target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-10 items-center text-xs font-semibold text-amber-900 underline underline-offset-4">University contact details</a>
+            <a href="https://uu.edu.et/FOE/index.php/contact-us/" target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-10 items-center text-xs font-semibold text-amber-900 underline underline-offset-4">University contact page</a>
           </div>
         </div>
       )}

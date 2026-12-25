@@ -24,7 +24,7 @@ const WORKSPACE_POINTS = [
 ];
 
 const inputClass =
-  'h-11 w-full rounded-lg border border-cms-line bg-cms-surface px-3 text-sm text-cms-ink placeholder:text-cms-muted/80 transition-colors hover:border-cms-indigo/30 focus-visible:border-cms-indigo focus-visible:ring-cms-indigo/25 focus-visible:ring-offset-0 aria-[invalid=true]:border-red-400';
+  'h-12 w-full rounded-lg border border-cms-line bg-cms-surface px-3 text-base text-cms-ink placeholder:text-cms-muted transition-colors hover:border-cms-indigo/30 focus-visible:border-cms-indigo focus-visible:ring-cms-indigo/25 focus-visible:ring-offset-0 aria-[invalid=true]:border-red-400';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -73,7 +73,7 @@ export default function AdminLoginPage() {
           <UniversitySeal size={44} priority decorative />
           <span>
             <span className="block text-sm font-semibold">Unity University</span>
-            <span className="block text-xs text-cms-surface/60">Office of Student Affairs</span>
+            <span className="block text-sm text-cms-surface/75">Office of Student Affairs</span>
           </span>
         </Link>
 
@@ -88,7 +88,7 @@ export default function AdminLoginPage() {
           </div>
           <ul className="flex flex-col gap-4 border-t border-cms-surface/10 pt-6">
             {WORKSPACE_POINTS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-start gap-3 text-sm leading-relaxed text-cms-surface/75">
+              <li key={text} className="flex items-start gap-3 text-[15px] leading-relaxed text-cms-surface/85">
                 <Icon className="mt-0.5 size-4 shrink-0 text-cms-gold" aria-hidden="true" />
                 {text}
               </li>
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
           </ul>
         </div>
 
-        <p className="text-xs text-cms-surface/45">© {new Date().getFullYear()} Unity University · Ethiopia</p>
+        <p className="text-sm text-cms-surface/70">© {new Date().getFullYear()} Unity University · Ethiopia</p>
       </section>
 
       <main className="flex items-center justify-center px-4 py-10 sm:px-8">
@@ -111,7 +111,7 @@ export default function AdminLoginPage() {
 
           <div className="flex flex-col gap-2">
             <h2 className="text-2xl font-semibold tracking-tight text-cms-ink">Student Dean sign-in</h2>
-            <p className="text-sm leading-relaxed text-cms-muted">
+            <p className="text-[15px] leading-relaxed text-cms-muted">
               Use your Unity University staff credentials to open the complaint inbox.
             </p>
           </div>
@@ -168,7 +168,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-cms-indigo px-4 text-sm font-medium text-cms-surface transition-colors hover:bg-cms-indigo-hover disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-cms-indigo px-4 text-base font-semibold text-cms-surface transition-colors hover:bg-cms-indigo-hover disabled:cursor-not-allowed disabled:opacity-70"
             >
               {isLoading ? (
                 <>
@@ -185,8 +185,8 @@ export default function AdminLoginPage() {
           </form>
 
           <div className="flex flex-col gap-3 border-t border-cms-line pt-6 text-sm text-cms-muted">
-            <p className="flex items-center gap-2 text-xs">
-              <LockKeyhole className="size-3.5" aria-hidden="true" />
+            <p className="flex items-center gap-2 text-sm">
+              <LockKeyhole className="size-4" aria-hidden="true" />
               Access is limited to Student Affairs staff.
             </p>
             <p>

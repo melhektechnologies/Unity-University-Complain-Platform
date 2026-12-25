@@ -34,6 +34,9 @@ export type InboxViewProps = {
   retryHref: string;
 };
 
+const emptyActionClass =
+  'inline-flex min-h-11 items-center rounded-lg border border-cms-line bg-cms-surface px-4 text-sm font-medium text-cms-ink transition-colors hover:border-cms-indigo/40 hover:text-cms-indigo';
+
 export function InboxView({
   staffName,
   statusCounts,
@@ -53,6 +56,8 @@ export function InboxView({
   pagination,
   retryHref,
 }: InboxViewProps) {
+  const hasComplaintsElsewhere = !isFiltered && shownTotal > 0;
+
   return (
     <div className="flex flex-col gap-6">
       <InboxHeading staffName={staffName} counts={statusCounts} countsUnavailable={hasError} />
@@ -80,18 +85,18 @@ export function InboxView({
           <div className="p-4 sm:p-5">
             <div
               role="alert"
-              className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-[15px] text-red-800 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-start gap-2.5">
                 <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <div className="flex flex-col gap-0.5">
-                  <p className="font-medium">The inbox could not be loaded.</p>
+                  <p className="font-semibold">The inbox could not be loaded.</p>
                   <p className="text-red-700">Check your connection and try again shortly.</p>
                 </div>
               </div>
               <Link
                 href={retryHref}
-                className="inline-flex h-9 shrink-0 items-center justify-center rounded-lg border border-red-300 bg-cms-surface px-3 font-medium text-red-800 hover:bg-red-100"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-red-300 bg-cms-surface px-4 font-medium text-red-800 hover:bg-red-100"
               >
                 Try again
               </Link>
@@ -99,18 +104,27 @@ export function InboxView({
           </div>
         )}
 
-        {!hasError && items.length === 0 &&
+        {!hasError &&
+          items.length === 0 &&
           (isFiltered ? (
             <EmptyState
               icon={SearchX}
               title="No complaints match these filters"
-              description="Try a different tracking reference, an exact student ID, or another category."
+              description="Try a different tracking number, an exact student ID, or another category."
               action={
-                <Link
-                  href="/admin/dashboard"
-                  className="inline-flex h-9 items-center rounded-lg border border-cms-line bg-cms-surface px-3 text-sm font-medium text-cms-ink transition-colors hover:border-cms-indigo/40 hover:text-cms-indigo"
-                >
+                <Link href="/admin/dashboard" className={emptyActionClass}>
                   Clear filters
+                </Link>
+              }
+            />
+          ) : hasComplaintsElsewhere ? (
+            <EmptyState
+              icon={Inbox}
+              title="No complaints on this page"
+              description="Complaints are still in the inbox on another page."
+              action={
+                <Link href="/admin/dashboard" className={emptyActionClass}>
+                  Back to first page
                 </Link>
               }
             />
@@ -124,7 +138,7 @@ export function InboxView({
 
         {!hasError && items.length > 0 && (
           <>
-            <div className="flex items-center justify-between gap-3 border-b border-cms-line bg-cms-canvas/60 px-4 py-2 text-xs text-cms-muted sm:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-cms-line bg-cms-canvas/60 px-4 py-2.5 text-sm text-cms-muted sm:px-5">
               <p aria-live="polite">
                 Showing{' '}
                 <span className="font-medium tabular-nums text-cms-ink">
@@ -141,10 +155,10 @@ export function InboxView({
         {!hasError && pagination && (
           <nav
             aria-label="Complaint pages"
-            className="flex items-center justify-between gap-3 border-t border-cms-line px-4 py-3 text-sm sm:px-5"
+            className="flex flex-wrap items-center justify-between gap-3 border-t border-cms-line px-4 py-3 text-[15px] sm:px-5"
           >
             <span className="text-cms-muted">
-              Page <span className="font-medium tabular-nums text-cms-ink">{pagination.page}</span> of{' '}
+              Page <span className="font-semibold tabular-nums text-cms-ink">{pagination.page}</span> of{' '}
               <span className="tabular-nums">{pagination.totalPages}</span>
             </span>
             <div className="flex gap-2">
@@ -165,10 +179,10 @@ export function InboxView({
 }
 
 function PageLink({ href, children }: { href: string | null; children: React.ReactNode }) {
-  const base = 'inline-flex h-9 items-center gap-1 rounded-lg border border-cms-line px-3';
+  const base = 'inline-flex min-h-11 items-center gap-1 rounded-lg border border-cms-line px-4';
   if (!href) {
     return (
-      <span aria-disabled="true" className={cn(base, 'text-cms-muted/60')}>
+      <span aria-disabled="true" className={cn(base, 'text-cms-muted/70')}>
         {children}
       </span>
     );

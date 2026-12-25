@@ -17,7 +17,7 @@ export function StatusBadge({
     <span
       className={cn(
         'inline-flex shrink-0 items-center whitespace-nowrap rounded-md border font-medium leading-none',
-        size === 'sm' ? 'h-6 gap-1.5 px-2 text-xs' : 'h-7 gap-2 px-2.5 text-[13px]',
+        size === 'sm' ? 'h-7 gap-1.5 px-2.5 text-[13px]' : 'h-8 gap-2 px-3 text-sm',
         tone.badge,
         className
       )}

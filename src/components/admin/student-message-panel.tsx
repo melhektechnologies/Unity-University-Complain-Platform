@@ -47,11 +47,11 @@ export function StudentMessagePanel({ complaintId }: { complaintId: string }) {
       className="overflow-hidden rounded-xl border border-cms-line bg-cms-surface shadow-[0_1px_2px_rgba(23,35,63,0.04)]"
     >
       <header className="flex flex-col gap-1 border-b border-cms-line px-5 py-4">
-        <h2 id="student-message-heading" className="text-sm font-semibold text-cms-ink">
+        <h2 id="student-message-heading" className="text-base font-semibold text-cms-ink">
           Message the student
         </h2>
-        <p className="flex items-center gap-1.5 text-xs text-cms-muted">
-          <Eye className="size-3.5 shrink-0" aria-hidden="true" />
+        <p className="flex items-center gap-1.5 text-sm text-cms-muted">
+          <Eye className="size-4 shrink-0" aria-hidden="true" />
           Visible to the student on their tracking page
         </p>
       </header>
@@ -70,9 +70,9 @@ export function StudentMessagePanel({ complaintId }: { complaintId: string }) {
             if (messageSaved) setMessageSaved(false);
           }}
           aria-describedby="publicMessage-hint"
-          className="min-h-28 w-full resize-y rounded-lg border border-cms-line bg-cms-surface px-3 py-2.5 text-sm leading-relaxed text-cms-ink placeholder:text-cms-muted/80 transition-colors hover:border-cms-indigo/30 focus-visible:border-cms-indigo focus-visible:ring-cms-indigo/25 focus-visible:ring-offset-0"
+          className="min-h-28 w-full resize-y rounded-lg border border-cms-line bg-cms-surface px-3 py-2.5 text-base leading-relaxed text-cms-ink placeholder:text-cms-muted transition-colors hover:border-cms-indigo/30 focus-visible:border-cms-indigo focus-visible:ring-cms-indigo/25 focus-visible:ring-offset-0"
         />
-        <div id="publicMessage-hint" className="flex items-center justify-between gap-3 text-xs text-cms-muted">
+        <div id="publicMessage-hint" className="flex items-center justify-between gap-3 text-sm text-cms-muted">
           <span>{trimmedLength < MIN_LENGTH ? `At least ${MIN_LENGTH} characters` : 'Ready to send'}</span>
           <span className="tabular-nums">
             {publicMessage.length}/{MAX_LENGTH}
@@ -88,7 +88,7 @@ export function StudentMessagePanel({ complaintId }: { complaintId: string }) {
           type="button"
           onClick={handlePublicMessage}
           disabled={messageLoading || trimmedLength < MIN_LENGTH}
-          className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-cms-indigo/30 bg-cms-surface px-4 text-sm font-medium text-cms-indigo transition-colors hover:border-cms-indigo hover:bg-cms-indigo/5 disabled:cursor-not-allowed disabled:border-cms-line disabled:text-cms-muted disabled:hover:bg-cms-surface"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-cms-indigo/40 bg-cms-surface px-4 text-[15px] font-semibold text-cms-indigo transition-colors hover:border-cms-indigo hover:bg-cms-indigo/5 disabled:cursor-not-allowed disabled:border-cms-line disabled:text-cms-muted disabled:hover:bg-cms-surface"
         >
           {messageLoading ? (
             <>

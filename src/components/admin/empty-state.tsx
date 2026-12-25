@@ -34,9 +34,9 @@ export function EmptyState({
         <Icon className={compact ? 'size-4' : 'size-5'} />
       </span>
       <div className="flex max-w-sm flex-col gap-1">
-        <p className={cn('font-semibold text-cms-ink', compact ? 'text-sm' : 'text-base')}>{title}</p>
+        <p className={cn('font-semibold text-cms-ink', compact ? 'text-[15px]' : 'text-lg')}>{title}</p>
         {description && (
-          <p className="text-pretty text-sm leading-relaxed text-cms-muted">{description}</p>
+          <p className="text-pretty text-[15px] leading-relaxed text-cms-muted">{description}</p>
         )}
       </div>
       {action && <div className="pt-1">{action}</div>}
